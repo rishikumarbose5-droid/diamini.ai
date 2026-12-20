@@ -1,0 +1,1019 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diamini AI</title><style>
+:root{--g1:rgba(18,22,34,.58);--g2:rgba(22,27,42,.5);--g3:rgba(28,34,52,.88);--b:rgba(255,255,255,.14);--r:rgba(255,255,255,.28);--ac:rgba(110,168,254,.22);--t:#eef2ff;--m:#9aa6be;--c1:#6ea8fe;--c2:#b388ff;--c3:#ff8ab8}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#07090f;color:var(--t);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.bg{position:fixed;inset:0;pointer-events:none;background:radial-gradient(640px 440px at 14% 18%,rgba(110,168,254,.28),transparent 65%),radial-gradient(700px 480px at 86% 16%,rgba(179,136,255,.24),transparent 65%),radial-gradient(620px 460px at 58% 92%,rgba(255,138,184,.18),transparent 68%),#07090f}
+.app{position:relative;z-index:1;display:flex;height:100vh;padding:12px;gap:12px}
+.sb{width:270px;flex-shrink:0;display:flex;flex-direction:column;padding:12px;border-radius:26px;background:var(--g1);backdrop-filter:blur(34px) saturate(180%);-webkit-backdrop-filter:blur(34px) saturate(180%);border:1px solid var(--b);box-shadow:inset 0 1px 0 var(--r),0 22px 50px rgba(0,0,0,.46);overflow:hidden;transition:.2s}
+.sb.off{width:0;padding:0;opacity:0;border:0}
+.st{display:flex;gap:8px;margin-bottom:12px}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--b);background:rgba(255,255,255,.06);color:var(--t);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.nc{flex:1;height:38px;border-radius:999px;border:1px solid var(--r);background:linear-gradient(135deg,rgba(110,168,254,.28),rgba(179,136,255,.22));color:#fff;font-weight:600;cursor:pointer;text-align:left;padding:0 14px}
+.nv,.wl,.cl{display:flex;flex-direction:column;gap:3px}.nv{margin-bottom:10px}.wl{max-height:110px;overflow-y:auto;margin-bottom:8px}.cl{flex:1;overflow-y:auto}
+.ni,.ri{padding:8px 12px;border-radius:15px;border:1px solid transparent;background:transparent;color:var(--t);font-size:.87rem;cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ni:hover,.ri:hover{background:rgba(255,255,255,.07)}.ni.on,.ri.on{background:var(--ac);border-color:rgba(110,168,254,.42);color:#dcebff;font-weight:500}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;font-size:.72rem;color:var(--m);text-transform:uppercase;letter-spacing:.06em}
+.ma{background:rgba(255,255,255,.07);border:1px solid var(--b);color:var(--c1);border-radius:999px;padding:2px 8px;font-size:.75rem;cursor:pointer}
+.rt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.ab{background:rgba(255,255,255,.07);border:1px solid var(--b);color:inherit;border-radius:7px;padding:1px 6px;font-size:.78rem;cursor:pointer}
+.mn{flex:1;min-width:0;display:flex;flex-direction:column;border-radius:28px;background:var(--g2);backdrop-filter:blur(38px) saturate(185%);-webkit-backdrop-filter:blur(38px) saturate(185%);border:1px solid var(--b);box-shadow:inset 0 1px 0 var(--r),0 28px 65px rgba(0,0,0,.52);overflow:hidden}
+.tb{height:60px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08)}
+.tl{display:flex;align-items:center;gap:10px}.orb{width:13px;height:13px;border-radius:50%;background:conic-gradient(var(--c1),var(--c2),var(--c3),var(--c1));box-shadow:0 0 15px rgba(110,168,254,.7)}
+.bd{font-size:.75rem;color:var(--m);background:rgba(255,255,255,.07);border:1px solid var(--b);padding:3px 10px;border-radius:999px}
+.ac{position:relative}.av{width:36px;height:36px;border-radius:50%;border:1px solid var(--r);background:linear-gradient(135deg,var(--c1),var(--c2) 60%,var(--c3));color:#fff;font-weight:700;cursor:pointer}
+.po{display:none;position:absolute;right:0;top:44px;width:250px;z-index:20;background:var(--g3);backdrop-filter:blur(28px);border:1px solid var(--r);border-radius:18px;padding:12px;flex-direction:column;gap:5px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.po.on{display:flex}.pb{width:100%;text-align:left;padding:8px 10px;border-radius:10px;border:none;background:transparent;color:var(--t);cursor:pointer;font-size:.85rem}.pb:hover{background:rgba(255,255,255,.1)}
+.sg{flex:1;overflow-y:auto;padding:24px}.cc{max-width:760px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:18px}
+.hi{margin:auto 0}.hi h1{font-size:clamp(2rem,4vw,3rem);background:linear-gradient(95deg,#8ab4f8,#c58af9 50%,#ff8ab8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}.hi p{color:var(--m);margin-bottom:18px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.cp{padding:9px 14px;border-radius:14px;border:1px solid var(--b);background:rgba(255,255,255,.06);color:var(--t);cursor:pointer}
+.ms{display:flex;gap:12px;align-items:flex-start}.ms.u{justify-content:flex-end}
+.ub{max-width:75%;padding:12px 16px;border-radius:20px 20px 6px 20px;background:rgba(110,168,254,.18);border:1px solid rgba(110,168,254,.38);white-space:pre-wrap;line-height:1.55}
+.ad{width:28px;height:28px;border-radius:50%;flex-shrink:0;background:conic-gradient(var(--c1),var(--c2),var(--c3),var(--c1))}
+.ai{flex:1;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);white-space:pre-wrap;line-height:1.6}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.cd{background:rgba(255,255,255,.06);border:1px solid var(--b);border-radius:16px;padding:12px}
+.fm{display:flex;gap:8px;margin-bottom:12px}.fm input{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--b);border-radius:12px;padding:9px 12px;color:var(--t)}.fm button{background:linear-gradient(135deg,var(--c1),var(--c2));border:none;border-radius:12px;padding:0 14px;font-weight:700;cursor:pointer}
+.cw{padding:10px 24px 16px}.cm{max-width:760px;margin:0 auto;background:rgba(255,255,255,.08);backdrop-filter:blur(26px);border:1px solid var(--r);border-radius:26px;padding:9px 12px 9px 18px;display:flex;align-items:flex-end;gap:10px}
+textarea{flex:1;border:none;background:transparent;color:var(--t);font:inherit;resize:none;max-height:140px;padding:5px 0}textarea:focus{outline:none}
+.sn{width:36px;height:36px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--c1),var(--c2));font-weight:800;cursor:pointer}
+</style>
+<style>
+.av{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;line-height:1!important;overflow:hidden}
+.vega-logo{display:inline-block!important;flex-shrink:0!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+.tl,.ac{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#guestLoginBtn{padding:6px 14px;border-radius:999px;border:1px solid rgba(110,168,254,.55);background:linear-gradient(135deg,#6ea8fe,#c58af9);color:#07090f;font-weight:700;font-size:.82rem;cursor:pointer;white-space:nowrap}
+</style>
+
+
+
+
+<style id="diaminiAuthCss">
+.av{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;line-height:1!important;overflow:hidden}
+.vega-logo,.diamini-logo{display:inline-block!important;flex-shrink:0!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+#guestLoginBtn{padding:6px 14px;border-radius:999px;border:1px solid rgba(110,168,254,.55);background:linear-gradient(135deg,#6ea8fe,#c58af9);color:#07090f;font-weight:700;font-size:.82rem;cursor:pointer;white-space:nowrap}
+#authGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,8,15,.86);backdrop-filter:blur(28px)}
+.ag-box{width:100%;max-width:400px;padding:24px;border-radius:24px;background:#121726;border:1px solid rgba(255,255,255,.2);display:flex;flex-direction:column;gap:11px}
+.ag-t{font-size:1.5rem;font-weight:700;color:#eef2ff}
+.ag-in{width:100%;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#090d18;color:#eef2ff;font-size:.92rem}
+.ag-btn{width:100%;padding:11px;border-radius:12px;border:0;font-weight:700;font-size:.9rem;cursor:pointer;color:#07090f;background:linear-gradient(135deg,#6ea8fe,#c58af9,#ff8ab8)}
+.ag-err{color:#ff8ab8;font-size:.82rem;min-height:18px}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyDCkgxo4nre82RE6WEIaTkYDjto5CBXoBs",
+    authDomain: "diamini-ai.firebaseapp.com",
+    databaseURL: "https://diamini-ai-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "diamini-ai",
+    storageBucket: "diamini-ai.firebasestorage.app",
+    messagingSenderId: "918674922251",
+    appId: "1:918674922251:web:37a49ba3ce0a396860a00e",
+    measurementId: "G-GB3FFDBDXT"
+  };
+  if (window.firebase && !firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
+</script>
+</head><body>
+<script id="dmTopGoogleLoginScript">
+(function () {
+  const FORCE_OUT = "diamini_force_logged_out";
+  const EXEC_EMAIL = "rishikumarbose5@gmail.com";
+
+  function closeLoginAndOtpOverlays() {
+    document.querySelectorAll("div, section, dialog, form").forEach((el) => {
+      if (el.id === "diaminiAccountModal") return;
+      const t = (el.textContent || "");
+      const hasGoogleBtn = /Continue with Google/i.test(t);
+      const hasOtpOrLogin = /Send Gmail OTP|Sign In \/ Save Password|Demo OTP|Verification code/i.test(t);
+      const isOverlay = getComputedStyle(el).position === "fixed" || el.id === "auth" || el.id === "login" || el.className.toString().includes("modal");
+      if ((hasGoogleBtn || hasOtpOrLogin) && (isOverlay || el.tagName === "FORM")) {
+        el.style.setProperty("display", "none", "important");
+      }
+    });
+  }
+
+  function applyUserNow(user) {
+    if (!user) return;
+    const email = (user.email || "").toLowerCase();
+    const isExec = email === EXEC_EMAIL;
+    const label = isExec
+      ? "Rishi"
+      : ((user.displayName || "").trim() || (email ? email.split("@")[0] : "Member"));
+    const initial = (label[0] || "M").toUpperCase();
+
+    if (window.S) S.u = label;
+    const exb = document.getElementById("exb");
+    const ab = document.getElementById("ab");
+    const pa = document.getElementById("pa");
+    const pn = document.getElementById("pn");
+    const loginBtn = document.getElementById("guestLoginBtn");
+    const signOutBtn = document.getElementById("dmSignOutBtn");
+    const badge = document.getElementById("dmAcctRoleBadge");
+    const execBox = document.getElementById("dmExecCredBox");
+
+    if (exb) exb.textContent = isExec ? "EXECUTIVE" : "MEMBER";
+    if (ab) ab.textContent = initial;
+    if (pa) pa.textContent = initial;
+    if (pn) pn.textContent = label;
+    if (loginBtn) loginBtn.style.display = "none";
+    if (signOutBtn) signOutBtn.style.display = "block";
+    if (badge) badge.textContent = "Role: " + (isExec ? "Executive" : "Member (" + email + ")");
+    if (execBox) execBox.style.display = isExec ? "flex" : "none";
+
+    document.querySelectorAll("h1, h2, .gt, .hd").forEach((el) => {
+      if (/^Hello,\s*/i.test((el.textContent || "").trim())) {
+        el.textContent = "Hello, " + label;
+      }
+    });
+  }
+
+  window.diaminiStartGoogleLogin = async function (e) {
+    if (e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+    try { localStorage.removeItem(FORCE_OUT); } catch (_) {}
+
+    if (!window.firebase || !firebase.auth) {
+      alert("Firebase is still loading—wait 1 second and click Continue with Google again.");
+      return;
+    }
+
+    try {
+      if (firebase.auth.Auth && firebase.auth.Auth.Persistence) {
+        await firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+      }
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      const res = await firebase.auth().signInWithPopup(provider);
+      if (res && res.user) {
+        applyUserNow(res.user);
+        if (typeof window.unlockAppForGoogleUser === "function") {
+          try { window.unlockAppForGoogleUser(res.user); } catch (_) {}
+        }
+        closeLoginAndOtpOverlays();
+        setTimeout(() => { applyUserNow(res.user); closeLoginAndOtpOverlays(); }, 200);
+        setTimeout(() => { applyUserNow(res.user); closeLoginAndOtpOverlays(); }, 700);
+      }
+    } catch (err) {
+      console.error("Google sign-in error:", err);
+      alert("Google sign-in error: " + (err && err.message ? err.message : err));
+    }
+  };
+
+  document.addEventListener("click", function (e) {
+    const el = e.target && e.target.closest("button, a, div, span");
+    if (!el) return;
+    const txt = (el.textContent || "").trim();
+    if (/^Continue with Google$/i.test(txt)) {
+      window.diaminiStartGoogleLogin(e);
+    }
+  }, true);
+})();
+</script>
+
+<script id="dmHardSignOutTopScript">
+(function () {
+  const FORCE_OUT = "diamini_force_logged_out";
+
+  async function wipeFirebaseIndexedDB() {
+    try {
+      if (window.indexedDB && indexedDB.databases) {
+        const dbs = await indexedDB.databases();
+        for (const db of dbs) {
+          if (db && db.name && /firebase/i.test(db.name)) {
+            indexedDB.deleteDatabase(db.name);
+          }
+        }
+      } else if (window.indexedDB) {
+        indexedDB.deleteDatabase("firebaseLocalStorageDb");
+      }
+    } catch (_) {}
+  }
+
+  window.diaminiHardSignOut = async function (e) {
+    if (e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+    try {
+      localStorage.setItem(FORCE_OUT, "1");
+      for (const store of [localStorage, sessionStorage]) {
+        const del = [];
+        for (let i = 0; i < store.length; i++) {
+          const k = store.key(i);
+          if (k && k !== FORCE_OUT && (/firebase|diamini|vega|auth|session|user/i.test(k))) {
+            del.push(k);
+          }
+        }
+        del.forEach((k) => store.removeItem(k));
+      }
+    } catch (_) {}
+
+    if (window.firebase && firebase.auth) {
+      try {
+        if (firebase.auth.Auth && firebase.auth.Auth.Persistence) {
+          await firebase.auth().setPersistence(firebase.auth.Auth.Persistence.NONE);
+        }
+      } catch (_) {}
+      try { await firebase.auth().signOut(); } catch (_) {}
+    }
+
+    await wipeFirebaseIndexedDB();
+    window.location.replace(window.location.pathname + "?logged_out=1");
+  };
+
+  // Also override diaminiLogout if the original button calls it
+  window.diaminiLogout = window.diaminiHardSignOut;
+
+  document.addEventListener("click", function (e) {
+    const btn = e.target && e.target.closest("button, a, [role='button']");
+    if (!btn) return;
+    const txt = (btn.textContent || "").trim();
+    if (btn.id === "dmSignOutBtn" || /^sign\s*out$/i.test(txt)) {
+      window.diaminiHardSignOut(e);
+    }
+  }, true);
+})();
+</script>
+<div class="bg"></div><div class="app"><aside id="sb" class="sb"><div class="st"><button id="hb" class="ib">&#9776;</button><button id="nb" class="nc">+ New chat</button></div><div class="nv"><button class="ni on" data-v="chat">Chats</button><button class="ni" data-v="lib">Library</button><button class="ni" data-v="img">Images</button><button class="ni" data-v="sch">Schedule</button><button class="ni" data-v="exec">Executive Console</button></div><div class="sh"><span>Workspaces</span><button id="aw" class="ma">+ New</button></div><div id="wl" class="wl"></div><div class="sh"><span>Recent</span></div><div id="cl" class="cl"></div></aside><section class="mn"><header class="tb"><div class="tl"><button id="eb" class="ib" style="display:none">&#9776;</button><span class="orb"></span><b>Diamini AI</b><button id="exb" style="margin-left:6px;padding:2px 9px;border-radius:999px;border:0;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#8ab4f8,#ff8ab8);color:#07090f">GUEST</button><span id="wb" class="bd">General</span></div><div class="ac"><button id="guestLoginBtn" onclick="diaminiLogout()" style="display:none">Log In</button><button id="ab" class="av">G</button><div id="po" class="po"><div style="display:flex;gap:8px;align-items:center;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.1)"><div id="pa" class="av">G</div><div><b id="pn">Guest</b><div style="font-size:.75rem;color:var(--m)">Account</div></div></div><button id="dmOpenAcctBtn" type="button" class="pb" style="color:#93c5fd;font-weight:700" onclick="document.getElementById('diaminiAccountModal').style.display='flex';document.getElementById('po').classList.remove('on')">Manage Account</button><button id="rn" class="pb">Manage name</button><button id="ca" class="pb" style="color:#ff9e9e">Clear local data</button><button id="dmSignOutBtn" type="button" onclick="window.diaminiHardSignOut()" class="pb" style="color:#8ab4f8">Sign out</button></div></div></header><main id="sg" class="sg"><div id="cc" class="cc"></div></main><div id="cw" class="cw"><form id="fm" class="cm"><textarea id="in" rows="1" placeholder="Ask Diamini AI" required></textarea><button class="sn">&#8593;</button></form></div></section></div><script>
+const K="vega_compact_v1",D={u:"Rishi",v:"chat",w:"General",ws:["General"],cid:null,cs:[],lib:[],img:[],sch:[]};
+let S=Object.assign({},D,JSON.parse(localStorage.getItem(K)||"{}"));const $=i=>document.getElementById(i),sv=()=>localStorage.setItem(K,JSON.stringify(S));
+// HOOK YOUR GEMINI API HERE:
+async function callVegaAPI(q,ctx){return `Diamini AI (${ctx.w}): "${q}"
+
+Edit callVegaAPI() in ~/Desktop/Diamini AI/index.html to connect your API.`;}
+function draw(){const i=(S.u||"R")[0].toUpperCase();$("ab").textContent=$("pa").textContent=i;$("pn").textContent=S.u;$("wb").textContent=S.w;document.querySelectorAll(".ni").forEach(b=>b.classList.toggle("on",b.dataset.v===S.v));$("cw").style.display=S.v==="chat"?"block":"none";
+$("wl").innerHTML="";S.ws.forEach(w=>{const r=document.createElement("div");r.className="ri"+(w===S.w?" on":"");r.innerHTML=`<span class="rt">${w}</span>`;if(w!=="General"){const b=document.createElement("button");b.className="ab";b.textContent="✎";b.onclick=e=>{e.stopPropagation();const n=prompt("Rename workspace:",w);if(n&&n.trim()){const c=n.trim();S.ws=S.ws.map(x=>x===w?c:x);S.cs.forEach(x=>{if(x.w===w)x.w=c});if(S.w===w)S.w=c;sv();draw()}};r.append(b)}r.onclick=()=>{S.w=w;S.v="chat";S.cid=S.cs.filter(x=>x.w===w)[0]?.id||null;sv();draw()};$("wl").append(r)});
+$("cl").innerHTML="";S.cs.filter(c=>c.w===S.w).forEach(c=>{const r=document.createElement("div");r.className="ri"+(c.id===S.cid&&S.v==="chat"?" on":"");r.innerHTML=`<span class="rt">${c.t}</span>`;const g=document.createElement("div");const b1=document.createElement("button");b1.className="ab";b1.textContent="✎";b1.onclick=e=>{e.stopPropagation();const n=prompt("Rename chat:",c.t);if(n&&n.trim()){c.t=n.trim();sv();draw()}};const b2=document.createElement("button");b2.className="ab";b2.textContent="×";b2.onclick=e=>{e.stopPropagation();S.cs=S.cs.filter(x=>x.id!==c.id);if(S.cid===c.id)S.cid=S.cs.filter(x=>x.w===S.w)[0]?.id||null;sv();draw()};g.append(b1,b2);r.append(g);r.onclick=()=>{S.v="chat";S.cid=c.id;sv();draw()};$("cl").append(r)});
+const cc=$("cc");cc.innerHTML="";if(S.v==="chat"){const c=S.cs.find(x=>x.id===S.cid);if(!c||!c.m.length){cc.innerHTML=`<div class="hi"><h1>Hello, ${S.u}</h1><p>How can Diamini AI help today?</p><div class="ch" id="ch"></div></div>`;["Brainstorm ideas","Summarize notes","Write Python code"].forEach(s=>{const b=document.createElement("button");b.className="cp";b.textContent=s;b.onclick=()=>ask(s);$("ch").append(b)});return}c.m.forEach(m=>{const d=document.createElement("div");d.className="ms "+(m.r==="u"?"u":"");if(m.r==="u")d.innerHTML=`<div class="ub">${m.t}</div>`;else{d.innerHTML=`<div class="ad"></div><div class="ai">${m.t}</div>`;const s=document.createElement("button");s.className="ab";s.textContent="Save";s.onclick=()=>{S.lib.unshift({t:c.t,b:m.t});sv();alert("Saved to Library")};d.append(s)}cc.append(d)});$("sg").scrollTop=$("sg").scrollHeight;return}
+if(S.v==="lib"){cc.innerHTML=`<h2>Library</h2><div class="gr">${S.lib.map(x=>`<div class="cd"><b>${x.t}</b><p style="color:var(--m);margin-top:6px;white-space:pre-wrap">${x.b}</p></div>`).join("")||"<p style='color:var(--m)'>No saved items yet.</p>"}</div>`}
+if(S.v==="img"){cc.innerHTML=`<h2>Images</h2><form class="fm" id="if"><input id="ip" placeholder="Image prompt..." required><button>Add</button></form><div class="gr">${S.img.map(x=>`<div class="cd">${x}</div>`).join("")}</div>`;$("if").onsubmit=e=>{e.preventDefault();S.img.unshift($("ip").value.trim());sv();draw()}}
+if(S.v==="sch"){cc.innerHTML=`<h2>Schedule</h2><form class="fm" id="sf"><input id="st" placeholder="Task..." required><input id="sw" placeholder="When..." required><button>Add</button></form><div class="gr">${S.sch.map(x=>`<div class="cd"><b>${x.t}</b><div style="color:var(--m)">${x.w}</div></div>`).join("")}</div>`;$("sf").onsubmit=e=>{e.preventDefault();S.sch.unshift({t:$("st").value.trim(),w:$("sw").value.trim()});sv();draw()}}}
+function nc(){const c={id:String(Date.now()),w:S.w,t:"New chat",m:[]};S.cs.unshift(c);S.cid=c.id;S.v="chat";sv();draw();async function linkLoginToFirebase(user){
+  const u=(B.firebase?.database_url||"").replace(/\/$/,"");
+  if(!u)return;
+  const id=encodeURIComponent((user||"guest").toLowerCase().replace(/[^a-z0-9_-]/g,"_"));
+  await fetch(`${u}/users/${id}/session.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({user,lastLogin:Date.now(),app:"Diamini AI"})}).catch(()=>{});
+}
+syncB().then(()=>{const EXEC="rishikumarbose5@gmail.com";const fbU=(window.firebase&&firebase.auth)?firebase.auth().currentUser:null;const forced=localStorage.getItem("diamini_force_logged_out")==="1";const email=(fbU&&fbU.email||"").toLowerCase();const isExec=!forced&&email===EXEC;const label=forced||!fbU?"Guest":(isExec?"Rishi":((fbU.displayName||"").trim()||email.split("@")[0]||"Guest"));S.u=label;if(typeof linkLoginToFirebase==="function")linkLoginToFirebase(forced||!fbU?"":label);const po=$("po");if(po&&!document.getElementById("dmAcctExtras")){const box=document.createElement("div");box.id="dmAcctExtras";box.style.cssText="display:flex;flex-direction:column;gap:6px;padding-top:8px;margin-top:8px;border-top:1px solid rgba(255,255,255,.14)";const mk=(t,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=fn;return b;};const hash=async v=>{const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));return[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,"0")).join("");};box.append(mk("Manage username",()=>{const n=prompt("Username:",S.u||"Guest");if(!n)return;S.u=n.trim();if(typeof sv==="function")sv();if(typeof draw==="function")draw();}));box.append(mk("Manage password",async()=>{const pw=prompt("New password (min 6 chars):");if(!pw||pw.length<6)return;const k="diamini_pw_"+(fbU?fbU.uid:"guest");localStorage.setItem(k,await hash(pw));alert("Password updated.");}));if(isExec){box.append(mk("Executive username",()=>{const n=prompt("Executive username:",localStorage.getItem("diamini_exec_user")||"Rishi");if(!n)return;localStorage.setItem("diamini_exec_user",n.trim());S.u=n.trim();if(typeof sv==="function")sv();if(typeof draw==="function")draw();}));box.append(mk("Executive password",async()=>{const pw=prompt("New Executive password (min 8 chars):");if(!pw||pw.length<8)return;localStorage.setItem("diamini_exec_pw_hash",await hash(pw));alert("Executive password updated.");}));}box.append(mk("Sign out",async()=>{localStorage.setItem("diamini_force_logged_out","1");["diamini_exec_session","diamini_user","vega_user","diamini_logged_in","diamini_session"].forEach(k=>{localStorage.removeItem(k);sessionStorage.removeItem(k);});if(window.firebase&&firebase.auth){try{await firebase.auth().signOut();}catch(_){}}S.u="Guest";if(typeof sv==="function")sv();location.replace(location.pathname+"?logged_out=1");}));po.appendChild(box);}});$( "in" ).focus()}
+async function ask(q){q=q.trim();if(!q)return;if(!S.cid)nc();const c=S.cs.find(x=>x.id===S.cid);if(!c.m.length)c.t=q.slice(0,28);c.m.push({r:"u",t:q});$("in").value="";sv();draw();c.m.push({r:"a",t:await callVegaAPI(q,{w:S.w})});sv();draw();}
+$("nb").onclick=nc;$("aw").onclick=()=>{const w=prompt("Workspace name:");if(w&&w.trim()&&!S.ws.includes(w.trim())){S.ws.push(w.trim());S.w=w.trim();sv();draw();}};
+document.querySelectorAll(".ni").forEach(b=>{b.onclick=()=>{S.v=b.dataset.v;sv();draw();};});$("hb").onclick=()=>{$("sb").classList.add("off");$("eb").style.display="inline-block";};$("eb").onclick=()=>{$("sb").classList.remove("off");$("eb").style.display="none";};
+$("ab").onclick=e=>{e.stopPropagation();$("po").classList.toggle("on");};document.onclick=()=>$("po").classList.remove("on");$("rn").onclick=()=>{const n=prompt("Display name:",S.u);if(n&&n.trim()){S.u=n.trim();sv();draw();}};
+$("fm").onsubmit=e=>{e.preventDefault();ask($("in").value)};$("in").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask($("in").value)}};draw();
+let B={logo:{url:""},exec:{max_users:50,users:[{name:"Rishi",role:"Executive",active:true}]},vault:{gemini_key:"",custom_keys:[]},emailjs:{},google:{},apis:[]};
+async function syncB(){const r=await fetch("/api/state?v=7").catch(()=>null);if(r&&r.ok){B=await r.json();document.querySelectorAll(".orb,.vega-logo").forEach(e=>{e.style.background=B.logo?.url?`url("${B.logo.url}") center/cover`:e.style.background});}}
+function openExec(){
+  const cc=document.getElementById("cc");document.getElementById("cw").style.display="none";
+  const act=B.exec.users.filter(u=>u.active).length,pct=Math.min(100,Math.round((act/B.exec.max_users)*100));
+  const totalApis=B.apis.length+(B.vault.gemini_key?1:0)+(B.vault.custom_keys?.length||0);
+  cc.innerHTML=`<style>
+    .ex-h{font-size:1.7rem;font-weight:700;background:linear-gradient(95deg,#6ea8fe,#c58af9,#ff8ab8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .ex-card{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 30px rgba(0,0,0,.35);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+    .ex-num{font-size:1.8rem;font-weight:800}.ex-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}.ex-fill{height:100%;background:linear-gradient(90deg,#6ea8fe,#b388ff,#ff8ab8)}
+    .ex-row{display:flex;flex-wrap:wrap;gap:8px}.ex-in{flex:1;min-width:130px;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(10,14,26,.65);color:#eef2ff;font-size:.86rem;outline:none}
+    .ex-in:focus{border-color:#8ab4f8}.ex-btn{padding:9px 14px;border-radius:12px;border:0;font-weight:700;font-size:.84rem;cursor:pointer;color:#07090f;background:linear-gradient(135deg,#6ea8fe,#c58af9)}
+    .ex-btn.pink{background:linear-gradient(135deg,#b388ff,#ff8ab8)}.ex-tag{padding:6px 10px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;font-size:.84rem}
+  </style>
+  <div style="display:flex;justify-content:space-between;align-items:center"><div><div class="ex-h">Executive Console</div><div style="color:#9aa6be;font-size:.86rem">Live users, API key vault & brand control</div></div><span style="padding:5px 12px;border-radius:999px;background:rgba(110,168,254,.18);border:1px solid rgba(110,168,254,.4);font-size:.8rem;color:#dcebff">● Online</span></div>
+  <div class="ex-grid">
+    <div class="ex-card" style="border-color:rgba(110,168,254,.38)"><div style="color:#8ab4f8;font-size:.8rem;font-weight:700">PEOPLE USING VEGA AI</div><div class="ex-num" style="color:#8ab4f8">${act} <span style="font-size:1rem;color:#9aa6be">/ ${B.exec.max_users} seats</span></div><div class="ex-bar"><div class="ex-fill" style="width:${pct}%"></div></div><div class="ex-row"><input id="mu" class="ex-in" type="number" min="1" value="${B.exec.max_users}" placeholder="Max seats"><button id="sm" class="ex-btn">Set Limit</button></div></div>
+    <div class="ex-card" style="border-color:rgba(179,136,255,.38)"><div style="color:#c58af9;font-size:.8rem;font-weight:700">CONNECTED APIS & KEYS</div><div class="ex-num" style="color:#c58af9">${totalApis} <span style="font-size:1rem;color:#9aa6be">active</span></div><div style="color:#9aa6be;font-size:.82rem">Gemini: ${B.vault.gemini_key?"Connected ✓":"Not set"} · Custom: ${B.vault.custom_keys?.length||0}</div></div>
+    <div class="ex-card" style="border-color:rgba(255,138,184,.38)"><div style="color:#ff8ab8;font-size:.8rem;font-weight:700">GLOBAL APP LOGO</div><div style="color:#9aa6be;font-size:.82rem">Updates topbar, AI icons & favicon</div><div class="ex-row"><input id="lu" class="ex-in" value="${B.logo?.url||""}" placeholder="logo.png or https://..."><button id="sl" class="ex-btn pink">Apply Logo</button></div></div>
+  </div>
+  <div class="ex-card"><div style="font-weight:700;color:#c58af9">Quick Add API Key</div>
+    <div class="ex-row"><input id="gk" class="ex-in" type="password" value="${B.vault.gemini_key||""}" placeholder="Paste Gemini API Key (AIza...)"><button id="sgk" class="ex-btn">Save Gemini Key</button></div>
+    <div class="ex-row"><input id="an" class="ex-in" placeholder="API Name (e.g. Weather / OpenAI)"><input id="ak" class="ex-in" type="password" placeholder="Paste API Key"><input id="au" class="ex-in" placeholder="Endpoint URL (optional)"><button id="sak" class="ex-btn pink">+ Add API Key</button></div>
+    <div id="kl" style="display:flex;flex-direction:column;gap:6px"></div>
+  </div>
+  <div class="ex-card"><div style="font-weight:700;color:#8ab4f8">Active Users (${act} using now)</div>
+    <div class="ex-row"><input id="un" class="ex-in" placeholder="Add user name"><input id="ur" class="ex-in" value="Member" placeholder="Role"><button id="au2" class="ex-btn">+ Add User</button></div>
+    <div id="ul" style="display:flex;flex-direction:column;gap:6px"></div>
+  </div>`;
+  document.getElementById("sm").onclick=async()=>{const r=await fetch("/api/exec",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({max_users:+document.getElementById("mu").value})});B.exec=await r.json();openExec();};
+  document.getElementById("sl").onclick=async()=>{const r=await fetch("/api/logo",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:document.getElementById("lu").value})});B.logo=await r.json();syncB();openExec();};
+  document.getElementById("sgk").onclick=async()=>{const r=await fetch("/api/vault",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({gemini_key:document.getElementById("gk").value})});const d=await r.json();B.vault=d.vault;openExec();};
+  document.getElementById("sak").onclick=async()=>{const nm=document.getElementById("an").value.trim(),ky=document.getElementById("ak").value.trim();if(!nm||!ky)return;const r=await fetch("/api/vault",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({new_name:nm,new_key:ky,new_url:document.getElementById("au").value})});const d=await r.json();B.vault=d.vault;B.apis=d.apis;openExec();};
+  document.getElementById("au2").onclick=async()=>{const nm=document.getElementById("un").value.trim();if(!nm)return;if(B.exec.users.length>=B.exec.max_users)return alert("Seat limit reached!");B.exec.users.push({name:nm,role:document.getElementById("ur").value||"Member",active:true});const r=await fetch("/api/exec",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({users:B.exec.users})});B.exec=await r.json();openExec();};
+  (B.vault.custom_keys||[]).forEach(k=>{const d=document.createElement("div");d.className="ex-tag";d.innerHTML=`<span><b>${k.name}</b> · ••••${k.key.slice(-4)}</span><span style="color:#8ab4f8">Saved ✓</span>`;document.getElementById("kl").append(d);});
+  B.exec.users.forEach((u,i)=>{const d=document.createElement("div");d.className="ex-tag";d.innerHTML=`<span><b>${u.name}</b> · <span style="color:#9aa6be">${u.role}</span></span>`;if(u.role!=="Executive"){const b=document.createElement("button");b.className="ex-btn pink";b.style.padding="4px 10px";b.textContent=u.active?"Pause":"Enable";b.onclick=async()=>{u.active=!u.active;const r=await fetch("/api/exec",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({users:B.exec.users})});B.exec=await r.json();openExec();};d.append(b);}else{d.innerHTML+=`<span style="color:#ff8ab8;font-weight:700">Executive</span>`;}document.getElementById("ul").append(d);});
+const fb = B.firebase || {};
+const fbc = document.createElement("div");
+fbc.className = "ex-card";
+fbc.style.borderColor = "rgba(255,193,7,.42)";
+fbc.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#ffd54f">FIREBASE DATABASE</b><span style="font-size:.78rem;color:${fb.database_url?"#8ab4f8":"#9aa6be"}">${fb.database_url?"Linked to Login ✓":"Not Connected"}</span></div>
+<div class="ex-row"><input id="fbUrl" class="ex-in" value="${fb.database_url||""}" placeholder="https://your-app-default-rtdb.firebaseio.com"><input id="fbKey" class="ex-in" value="${fb.api_key||""}" placeholder="Firebase Web API Key"></div>
+<div class="ex-row"><input id="fbProj" class="ex-in" value="${fb.project_id||""}" placeholder="Project ID"><button id="fbSave" class="ex-btn">Save & Link Login</button></div>
+<div id="fbMsg" style="font-size:.8rem;color:#9aa6be">Syncs logged-in user automatically to /users/&lt;user&gt;/session.</div>`;
+cc.append(fbc);
+document.getElementById("fbSave").onclick = async () => {
+  const r = await fetch("/api/firebase",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({database_url:fbUrl.value,api_key:fbKey.value,project_id:fbProj.value,linked_login:true})});
+  B.firebase = await r.json();
+  const u = (B.firebase?.database_url||"").replace(/\/$/,"");
+  if(u) await fetch(`${u}/users/${encodeURIComponent((S.u||"rishi").toLowerCase())}/session.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({user:S.u||"Rishi",lastLogin:Date.now(),app:"Diamini AI"})}).catch(()=>{});
+  fbMsg.textContent = u ? `Saved & linked login for ${S.u||"Rishi"} ✓` : "Saved locally.";
+};
+
+}
+document.getElementById("exb")?.addEventListener("click",openExec);
+document.querySelectorAll("[data-v='exec']").forEach(b=>b.addEventListener("click",openExec));
+syncB();
+</script>
+<style>
+#authGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,8,15,.84);backdrop-filter:blur(32px)}
+.ag-box{width:100%;max-width:390px;padding:26px;border-radius:26px;background:linear-gradient(145deg,rgba(28,34,54,.92),rgba(16,20,34,.95));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 24px 60px rgba(0,0,0,.65);display:flex;flex-direction:column;gap:12px}
+.ag-t{font-size:1.55rem;font-weight:700;background:linear-gradient(95deg,#6ea8fe,#c58af9,#ff8ab8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.ag-in{width:100%;padding:11px 14px;border-radius:13px;border:1px solid rgba(255,255,255,.18);background:rgba(9,13,24,.75);color:#eef2ff;font-size:.92rem;outline:none}
+.ag-in:focus{border-color:#8ab4f8}
+.ag-btn{width:100%;padding:11px;border-radius:13px;border:0;font-weight:700;font-size:.92rem;cursor:pointer;color:#07090f;background:linear-gradient(135deg,#6ea8fe,#c58af9,#ff8ab8)}
+.ag-err{color:#ff8ab8;font-size:.82rem;min-height:18px}
+</style>
+
+
+
+
+
+<div id="authGate"><form id="agForm" class="ag-box">
+  <div class="ag-t">Diamini AI</div>
+  <input id="agName" class="ag-in" placeholder="Your Full Name (shown in app, e.g. Rishi)">
+  <input id="agUser" class="ag-in" placeholder="Username or Gmail (for login)">
+  <div id="agOtpRow" style="display:none;gap:8px">
+    <input id="agOtp" class="ag-in" placeholder="6-digit Email OTP" maxlength="6">
+    <button type="button" id="agVerifyOtp" class="ag-btn" style="width:auto;padding:0 14px">Verify</button>
+  </div>
+  <input id="agPass" class="ag-in" type="password" placeholder="Password">
+  <div style="display:flex;gap:8px">
+    <button type="button" id="agSendOtp" class="ag-btn" style="background:#23324d;color:#dcebff">Send Gmail OTP</button>
+    <button type="button" id="agSkip" class="ag-btn" style="background:#282d3d;color:#eef2ff">Skip</button>
+  </div>
+  <div id="agErr" class="ag-err"></div>
+  <button type="submit" class="ag-btn">Sign In / Save Password</button>
+</form></div>
+<script>
+(function(){
+  const EXEC_NAME = "Rishi";
+  const EXEC_HASH = "4b7e333657d63c6d5eb9896b3c93f79f95c304c29e4d1e923736795db91702c8";
+  const EXEC_KEY = "diamini_exec_cred_v2";
+  const SESS_KEY = "diamini_auth_session_v1";
+  const USERS_KEY = "diamini_registered_users_v1";
+  let pendingOtp = "", verifiedEmail = "";
+
+  async function h256(t){
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+    return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");
+  }
+  function cleanDisplayName(rawName, fallbackUser){
+    const n = (rawName || "").trim();
+    if(n) return n;
+    const base = (fallbackUser || "Guest").split("@")[0].replace(/[._-]+/g, " ").trim();
+    return base ? base.replace(/\b\w/g, c => c.toUpperCase()) : "Guest";
+  }
+  function applySess(sess){
+    const isExec = sess && sess.role === "Executive";
+    document.querySelectorAll("#exb,[data-v='exec'],#goex").forEach(el=>el.style.display = isExec ? "" : "none");
+    const glb = document.getElementById("guestLoginBtn");
+    if(glb) glb.style.display = (!sess || sess.role === "Guest") ? "inline-flex" : "none";
+    const displayName = (sess && sess.name) ? sess.name : cleanDisplayName("", sess && sess.user);
+    if(typeof S !== "undefined"){ S.u = displayName; if(typeof draw==="function") draw(); }
+    document.getElementById("authGate").style.display = "none";
+  }
+
+  const cur = JSON.parse(sessionStorage.getItem(SESS_KEY) || "null");
+  if(cur) setTimeout(()=>applySess(cur), 40);
+
+  document.getElementById("agSkip").onclick = () => {
+    const sess = {name:"Guest", user:"guest", role:"Guest", ts:Date.now()};
+    sessionStorage.setItem(SESS_KEY, JSON.stringify(sess));
+    applySess(sess);
+  };
+
+  document.getElementById("agSendOtp").onclick = async () => {
+    const email = document.getElementById("agUser").value.trim().toLowerCase();
+    const err = document.getElementById("agErr");
+    if(!email.includes("@")){ err.textContent = "Enter a Gmail address for OTP."; return; }
+    pendingOtp = String(Math.floor(100000 + Math.random()*900000));
+    verifiedEmail = "";
+    document.getElementById("agOtpRow").style.display = "flex";
+    err.textContent = "Demo OTP: " + pendingOtp;
+  };
+
+  document.getElementById("agVerifyOtp").onclick = () => {
+    const email = document.getElementById("agUser").value.trim().toLowerCase();
+    const code = document.getElementById("agOtp").value.trim();
+    const err = document.getElementById("agErr");
+    if(pendingOtp && code === pendingOtp){ verifiedEmail = email; err.textContent = "OTP verified. Set password."; }
+    else err.textContent = "Wrong OTP.";
+  };
+
+  document.getElementById("agForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const typedName = document.getElementById("agName").value.trim();
+    const u = document.getElementById("agUser").value.trim();
+    const pw = document.getElementById("agPass").value;
+    const err = document.getElementById("agErr");
+    if(!u || !pw){ err.textContent = "Enter username/Gmail and password."; return; }
+    const h = await h256(u.toLowerCase() + ":" + pw);
+    const savedExec = JSON.parse(localStorage.getItem(EXEC_KEY) || "null");
+    const targetHash = (savedExec && savedExec.hash) ? savedExec.hash : EXEC_HASH;
+
+    if(h === targetHash){
+      const realName = typedName || (savedExec && savedExec.name) || EXEC_NAME;
+      const sess = {name: realName, user: u, role: "Executive", ts: Date.now()};
+      sessionStorage.setItem(SESS_KEY, JSON.stringify(sess));
+      applySess(sess);
+      if(typeof linkLoginToFirebase === "function") linkLoginToFirebase(realName);
+      return;
+    }
+
+    const key = u.toLowerCase();
+    const db = JSON.parse(localStorage.getItem(USERS_KEY) || "{}");
+    if(db[key]){
+      if(db[key].hash !== h){ err.textContent = "Wrong password."; return; }
+      if(typedName){ db[key].name = typedName; localStorage.setItem(USERS_KEY, JSON.stringify(db)); }
+    } else {
+      if(key.includes("@") && verifiedEmail !== key){ err.textContent = "Verify Gmail OTP first."; return; }
+      db[key] = {name: cleanDisplayName(typedName, u), user: u, hash: h, role: "Member"};
+      localStorage.setItem(USERS_KEY, JSON.stringify(db));
+    }
+    const realName = db[key].name || cleanDisplayName(typedName, u);
+    const sess = {name: realName, user: u, role: db[key].role || "Member", ts: Date.now()};
+    sessionStorage.setItem(SESS_KEY, JSON.stringify(sess));
+    applySess(sess);
+    if(typeof linkLoginToFirebase === "function") linkLoginToFirebase(realName);
+  };
+
+  async function diaminiSyncAccountToDb(payload){
+    const safeKey = (payload.user || "user").toLowerCase().replace(/[^a-z0-9_-]/g, "_");
+    const record = {
+      name: payload.name,
+      user: payload.user,
+      role: payload.role || "Member",
+      provider: payload.provider || "Email",
+      avatar: payload.avatar || "",
+      credHash: payload.credHash || "",
+      updatedAt: Date.now()
+    };
+    const results = [];
+    if(window.firebase && firebase.apps && firebase.apps.length && firebase.database){
+      try{
+        await firebase.database().ref("diamini_users/" + safeKey).update(record);
+        results.push("Firebase DB");
+      }catch(e){
+        results.push("Firebase DB queued");
+      }
+    }
+    if(window.firebase && window.firebaseAuthUser && typeof window.firebaseAuthUser.updateEmail === "function"){
+      try{
+        if(payload.user && payload.user.includes("@") && window.firebaseAuthUser.email !== payload.user){
+          await window.firebaseAuthUser.updateEmail(payload.user);
+        }
+        if(payload.rawPass && typeof window.firebaseAuthUser.updatePassword === "function"){
+          await window.firebaseAuthUser.updatePassword(payload.rawPass);
+        }
+        results.push("Firebase Auth");
+      }catch(e){
+        results.push("Re-auth required for Auth");
+      }
+    }
+    try{
+      const r = await fetch("/api/account", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(record)
+      });
+      if(r.ok) results.push("backend.py");
+    }catch(_){}
+    return results.length ? results.join(" + ") : "Local cache (connect DB to sync)";
+  }
+
+  const dmSaveCredsBtn = document.getElementById("dmSaveCreds");
+  if(dmSaveCredsBtn){
+    dmSaveCredsBtn.onclick = async () => {
+      const msg = document.getElementById("dmModalMsg");
+      const cur = JSON.parse(sessionStorage.getItem(SESS_KEY) || "null");
+      if(!cur || cur.role === "Guest"){
+        msg.textContent = "Sign in to a member or executive account first.";
+        return;
+      }
+      const nextUser = (document.getElementById("dmEditUser").value || cur.user || "").trim();
+      const nextPass = document.getElementById("dmEditPass").value;
+      const confPass = document.getElementById("dmConfirmPass").value;
+      if(!nextUser){
+        msg.textContent = "Enter a valid username or email.";
+        return;
+      }
+      if(nextPass || confPass){
+        if(nextPass.length < 6){ msg.textContent = "Password must be at least 6 characters."; return; }
+        if(nextPass !== confPass){ msg.textContent = "Passwords do not match."; return; }
+      }
+      const oldKey = (cur.user || "").toLowerCase();
+      const newKey = nextUser.toLowerCase();
+      const usersDb = JSON.parse(localStorage.getItem(USERS_KEY) || "{}");
+      const acctsDb = JSON.parse(localStorage.getItem(ACCTS_KEY) || "{}");
+      const prevUserRec = usersDb[oldKey] || {};
+      const nextHash = nextPass ? await h256(newKey + ":" + nextPass) : (prevUserRec.hash || "");
+
+      usersDb[newKey] = {
+        name: cur.name,
+        user: nextUser,
+        hash: nextHash,
+        role: cur.role || "Member"
+      };
+      if(oldKey && oldKey !== newKey) delete usersDb[oldKey];
+      localStorage.setItem(USERS_KEY, JSON.stringify(usersDb));
+
+      const prevAcctRec = acctsDb[oldKey] || {};
+      acctsDb[newKey] = {
+        ...prevAcctRec,
+        name: cur.name,
+        user: nextUser,
+        role: cur.role || "Member",
+        provider: cur.provider || "Email",
+        avatar: cur.avatar || prevAcctRec.avatar || ""
+      };
+      if(oldKey && oldKey !== newKey) delete acctsDb[oldKey];
+      localStorage.setItem(ACCTS_KEY, JSON.stringify(acctsDb));
+
+      if(cur.role === "Executive"){
+        const execRec = JSON.parse(localStorage.getItem(EXEC_KEY) || "{}");
+        localStorage.setItem(EXEC_KEY, JSON.stringify({
+          name: cur.name,
+          user: nextUser,
+          hash: nextHash || execRec.hash || EXEC_HASH
+        }));
+      }
+
+      const updatedSess = {...cur, user: nextUser, ts: Date.now()};
+      sessionStorage.setItem(SESS_KEY, JSON.stringify(updatedSess));
+      document.getElementById("dmEditPass").value = "";
+      document.getElementById("dmConfirmPass").value = "";
+      applySess(updatedSess);
+      const syncStatus = await diaminiSyncAccountToDb({
+        ...updatedSess,
+        credHash: nextHash,
+        rawPass: nextPass
+      });
+      msg.textContent = "Updated credentials (" + syncStatus + ").";
+    };
+  }
+
+  window.diaminiLogout = () => { sessionStorage.removeItem(SESS_KEY); location.reload(); };
+  window.diaminiUpdateCredentials = async (newUser, newPass, newName) => {
+    const u = (newUser||"").trim();
+    if(!u || !newPass || newPass.length < 6) return {ok:false,msg:"Enter username and 6+ char password."};
+    const h = await h256(u.toLowerCase() + ":" + newPass);
+    const curSess = JSON.parse(sessionStorage.getItem(SESS_KEY) || "null");
+    const realName = cleanDisplayName(newName || (curSess && curSess.name), u);
+    localStorage.setItem(EXEC_KEY, JSON.stringify({name:realName, user:u, hash:h}));
+    const sess = {name:realName, user:u, role:"Executive", ts:Date.now()};
+    sessionStorage.setItem(SESS_KEY, JSON.stringify(sess));
+    applySess(sess);
+    return {ok:true,msg:"Updated name (" + realName + "), username & password."};
+  };
+})();
+</script>
+
+<script>
+(function(){
+  function mountGoogleBtn(){
+    if(document.getElementById("dmGoogleLoginBtn")) return;
+    const buttons = Array.from(document.querySelectorAll("button"));
+    const saveBtn = buttons.find(b => /sign in/i.test(b.textContent || ""));
+    if(!saveBtn || !saveBtn.parentElement) return;
+
+    const btn = document.createElement("button");
+    btn.id = "dmGoogleLoginBtn";
+    btn.type = "button";
+    btn.textContent = "Continue with Google";
+    btn.style.cssText = "width:100%;padding:10px 12px;margin-bottom:8px;border-radius:10px;border:0;background:#4285f4;color:#fff;font-weight:600;cursor:pointer;";
+
+    btn.onclick = async () => {
+      if(!window.firebase || !firebase.auth){
+        alert("Firebase Auth SDK not loaded yet.");
+        return;
+      }
+      try{
+        const prov = new firebase.auth.GoogleAuthProvider();
+        const res = await firebase.auth().signInWithPopup(prov);
+        const u = res.user;
+        if(u && firebase.database){
+          await firebase.database().ref("diamini_users/" + u.uid).update({
+            uid: u.uid,
+            name: u.displayName || "User",
+            user: u.email || "",
+            avatar: u.photoURL || "",
+            provider: "Google",
+            updatedAt: Date.now()
+          });
+        }
+        const nameInput = document.querySelector('input[placeholder*="Full Name"]');
+        const userInput = document.querySelector('input[placeholder*="Username"], input[placeholder*="Gmail"]');
+        if(nameInput && u && u.displayName) nameInput.value = u.displayName;
+        if(userInput && u && u.email) userInput.value = u.email;
+      }catch(e){
+        alert(e && e.message ? e.message : "Google sign-in failed");
+      }
+    };
+
+    saveBtn.parentElement.insertBefore(btn, saveBtn);
+  }
+
+  const obs = new MutationObserver(mountGoogleBtn);
+  obs.observe(document.documentElement, { childList: true, subtree: true });
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountGoogleBtn);
+  else mountGoogleBtn();
+})();
+</script>
+
+
+<script>
+(function(){
+  function unlockAppForGoogleUser(user){
+    if(!user) return;
+
+    // 1. Hide any container that holds password / OTP / Skip controls
+    const nodes = Array.from(document.querySelectorAll("div, section, form, dialog, aside"));
+    for (const el of nodes) {
+      if (el.id === "diaminiLoginGate") continue;
+      const txt = (el.innerText || "");
+      const hasLegacyAuth =
+        el.querySelector('input[type="password"]') ||
+        /Send Gmail OTP|Sign In \/ Save Password/i.test(txt);
+      if (hasLegacyAuth && txt.length < 1500) {
+        el.style.setProperty("display", "none", "important");
+        el.setAttribute("aria-hidden", "true");
+      }
+    }
+
+    // 2. Remove 'required' from password/OTP inputs so nothing blocks submission
+    document.querySelectorAll('input[type="password"], input[name*="otp" i], input[placeholder*="otp" i]').forEach(inp => {
+      inp.required = false;
+      inp.disabled = true;
+    });
+
+    // 3. Mark session authenticated in common keys your app/scripts may check
+    const profile = {
+      name: user.displayName || "Executive",
+      email: user.email || "",
+      user: user.email || "",
+      uid: user.uid,
+      provider: "google",
+      role: "Executive",
+      loggedIn: true,
+      otpVerified: true
+    };
+    try {
+      localStorage.setItem("diamini_user", JSON.stringify(profile));
+      localStorage.setItem("vega_user", JSON.stringify(profile));
+      localStorage.setItem("diamini_logged_in", "1");
+      sessionStorage.setItem("diamini_logged_in", "1");
+      window.__diaminiGoogleUser = profile;
+    } catch (_) {}
+
+    // 4. Dispatch a generic auth event in case the app listens for one
+    window.dispatchEvent(new CustomEvent("diamini:auth", { detail: profile }));
+  }
+
+function attachGoogleBypass() {
+  if (!window.firebase || !firebase.auth || window.__dmGoogleBypassAttached) return;
+  window.__dmGoogleBypassAttached = true;
+
+  const EXEC_EMAIL = "rishikumarbose5@gmail.com";
+  const FORCE_OUT = "diamini_force_logged_out";
+
+  try {
+    if (localStorage.getItem(FORCE_OUT) !== "1" && firebase.auth.Auth && firebase.auth.Auth.Persistence) {
+      firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+    }
+  } catch (_) {}
+
+  function skipOtpGate() {
+    const needles = ["demo otp", "otp", "verification code", "enter password"];
+    document.querySelectorAll("div, section, dialog, form").forEach((el) => {
+      if (el.id === "diaminiAccountModal") return;
+      const t = (el.textContent || "").toLowerCase();
+      const hasGateInput = !!el.querySelector('input[type="password"], input[name*="otp" i], input[id*="otp" i], input[placeholder*="otp" i]');
+      if (hasGateInput && needles.some((n) => t.includes(n))) {
+        el.style.setProperty("display", "none", "important");
+        el.setAttribute("aria-hidden", "true");
+      }
+    });
+  }
+  window.diaminiSkipOtpGate = skipOtpGate;
+
+  function applyRoleAndIdentity(user) {
+    const forced = localStorage.getItem(FORCE_OUT) === "1";
+    const active = !forced && !!user;
+    const email = active ? (user.email || "").toLowerCase() : "";
+    const isExec = active && email === EXEC_EMAIL;
+
+    const label = !active
+      ? "Guest"
+      : (isExec ? "Rishi" : ((user.displayName || "").trim() || (email ? email.split("@")[0] : "Member")));
+    const initial = (label[0] || "G").toUpperCase();
+    const roleUpper = !active ? "GUEST" : (isExec ? "EXECUTIVE" : "MEMBER");
+
+    if (window.S) S.u = label;
+    const exb = document.getElementById("exb");
+    const ab = document.getElementById("ab");
+    const pa = document.getElementById("pa");
+    const pn = document.getElementById("pn");
+    const loginBtn = document.getElementById("guestLoginBtn");
+    const signOutBtn = document.getElementById("dmSignOutBtn");
+    const badge = document.getElementById("dmAcctRoleBadge");
+    const execBox = document.getElementById("dmExecCredBox");
+
+    if (exb) exb.textContent = roleUpper;
+    if (ab) ab.textContent = initial;
+    if (pa) pa.textContent = initial;
+    if (pn) pn.textContent = label;
+    if (loginBtn) loginBtn.style.display = active ? "none" : "inline-block";
+    if (signOutBtn) signOutBtn.style.display = active ? "block" : "none";
+    if (badge) badge.textContent = "Role: " + (!active ? "Guest" : (isExec ? "Executive" : "Member (" + email + ")"));
+    if (execBox) execBox.style.display = isExec ? "flex" : "none";
+
+    document.querySelectorAll("h1, h2, .gt, .hd").forEach((el) => {
+      if (/^Hello,\s*/i.test((el.textContent || "").trim())) {
+        el.textContent = "Hello, " + label;
+      }
+    });
+  }
+
+  window.diaminiStartGoogleLogin = async function () {
+    localStorage.removeItem(FORCE_OUT);
+    try {
+      if (firebase.auth.Auth && firebase.auth.Auth.Persistence) {
+        await firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+      }
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      const res = await firebase.auth().signInWithPopup(provider);
+      if (res && res.user) {
+        localStorage.setItem("diamini_google_verified_" + res.user.uid, "1");
+        applyRoleAndIdentity(res.user);
+        if (typeof unlockAppForGoogleUser === "function") unlockAppForGoogleUser(res.user);
+        skipOtpGate();
+        setTimeout(skipOtpGate, 200);
+        setTimeout(skipOtpGate, 700);
+      }
+    } catch (err) {
+      console.error("Google sign-in failed:", err);
+      alert("Google login error: " + (err && err.message ? err.message : err));
+    }
+  };
+
+  window.diaminiHardSignOut = async function () {
+    localStorage.setItem(FORCE_OUT, "1");
+    ["diamini_exec_session", "diamini_user", "vega_user", "diamini_logged_in", "diamini_session"].forEach((k) => {
+      localStorage.removeItem(k);
+      sessionStorage.removeItem(k);
+    });
+    try { await firebase.auth().signOut(); } catch (_) {}
+    applyRoleAndIdentity(null);
+    if (typeof window.diaminiLogout === "function") {
+      try { window.diaminiLogout(); } catch (_) {}
+    }
+  };
+
+  if (!window.__dmGoogleClickBound) {
+    window.__dmGoogleClickBound = true;
+    document.addEventListener("click", (e) => {
+      const btn = e.target && e.target.closest("button, a, [role='button']");
+      if (!btn) return;
+      const label = (btn.textContent || "").trim();
+      if (/continue with google|sign in with google/i.test(label)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.diaminiStartGoogleLogin();
+      } else if (btn.id === "guestLoginBtn") {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        localStorage.removeItem(FORCE_OUT);
+        window.diaminiStartGoogleLogin();
+      } else if (/^log in$/i.test(label)) {
+        localStorage.removeItem(FORCE_OUT);
+      }
+    }, true);
+  }
+
+  firebase.auth().onAuthStateChanged((user) => {
+    if (localStorage.getItem(FORCE_OUT) === "1") {
+      if (user) firebase.auth().signOut().catch(() => {});
+      applyRoleAndIdentity(null);
+      return;
+    }
+    applyRoleAndIdentity(user);
+    if (user) {
+      localStorage.setItem("diamini_google_verified_" + user.uid, "1");
+      if (typeof unlockAppForGoogleUser === "function") unlockAppForGoogleUser(user);
+      skipOtpGate();
+      setTimeout(() => { applyRoleAndIdentity(user); skipOtpGate(); }, 250);
+    }
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", attachGoogleBypass);
+} else {
+  attachGoogleBypass();
+}
+setInterval(attachGoogleBypass, 500);
+</script>
+
+
+<div id="diaminiAccountModal" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(6,10,20,0.82);backdrop-filter:blur(6px);align-items:center;justify-content:center;font-family:system-ui,-apple-system,sans-serif;color:#e8eefc;">
+  <div style="width:min(94vw,460px);background:#121a2f;border:1px solid rgba(110,168,254,0.35);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div id="dmAcctTitle" style="font-size:17px;font-weight:700;">Manage Account</div>
+        <div id="dmAcctRoleBadge" style="font-size:12px;color:#8ab4f8;">Role: Member</div>
+      </div>
+      <button id="dmCloseAcctBtn" type="button" style="background:transparent;border:1px solid rgba(159,176,212,0.35);color:#e8eefc;border-radius:8px;padding:4px 10px;cursor:pointer;">Close</button>
+    </div>
+
+    <div id="dmExecCredBox" style="display:none;padding:12px;border-radius:12px;background:rgba(66,133,244,0.12);border:1px solid rgba(66,133,244,0.35);flex-direction:column;gap:8px;">
+      <div style="font-size:13px;font-weight:700;color:#9ec5ff;">Executive Credentials (Admin Only)</div>
+      <input id="dmExecUsernameInput" type="text" placeholder="Executive Username (e.g. rishi@diamini.ai)" style="padding:9px 10px;border-radius:8px;border:1px solid #31426b;background:#0b1120;color:#fff;">
+      <input id="dmExecPasswordInput" type="password" placeholder="New Executive Password (min 8 chars)" style="padding:9px 10px;border-radius:8px;border:1px solid #31426b;background:#0b1120;color:#fff;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="dmSaveExecUserBtn" type="button" style="flex:1;padding:9px;border-radius:8px;border:0;background:#4285f4;color:#fff;font-weight:600;cursor:pointer;">Manage Executive Username</button>
+        <button id="dmSaveExecPassBtn" type="button" style="flex:1;padding:9px;border-radius:8px;border:0;background:#2b6cb0;color:#fff;font-weight:600;cursor:pointer;">Manage Executive Password</button>
+      </div>
+    </div>
+
+    <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(159,176,212,0.2);display:flex;flex-direction:column;gap:8px;">
+      <div style="font-size:13px;font-weight:700;">Normal User Credentials</div>
+      <input id="dmUserUsernameInput" type="text" placeholder="Your Username" style="padding:9px 10px;border-radius:8px;border:1px solid #31426b;background:#0b1120;color:#fff;">
+      <input id="dmUserPasswordInput" type="password" placeholder="New User Password (min 6 chars)" style="padding:9px 10px;border-radius:8px;border:1px solid #31426b;background:#0b1120;color:#fff;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="dmSaveUserBtn" type="button" style="flex:1;padding:9px;border-radius:8px;border:0;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;">Manage Username</button>
+        <button id="dmSavePassBtn" type="button" style="flex:1;padding:9px;border-radius:8px;border:0;background:#0f766e;color:#fff;font-weight:600;cursor:pointer;">Manage Password</button>
+      </div>
+    </div>
+
+    <div id="dmAcctStatus" style="font-size:12px;color:#a7f3d0;min-height:18px;"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const EXEC_EMAILS = ["rishikumarbose5@gmail.com"];
+
+  async function sha256(text){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function currentRole(){
+    const fbUser = (window.firebase && firebase.auth) ? firebase.auth().currentUser : null;
+    const email = ((fbUser && fbUser.email) || (window.__diaminiGoogleUser && window.__diaminiGoogleUser.email) || "").toLowerCase();
+    if (email && EXEC_EMAILS.includes(email)) return "Executive";
+    return "Member";
+  }
+
+  function openAccountModal(){
+    const modal = document.getElementById("diaminiAccountModal");
+    if (!modal) return;
+    const role = currentRole();
+    const isExec = role === "Executive";
+    document.getElementById("dmAcctRoleBadge").textContent = "Role: " + role;
+    document.getElementById("dmExecCredBox").style.display = isExec ? "flex" : "none";
+
+    const execCfg = JSON.parse(localStorage.getItem("diamini_exec_creds") || "{}");
+    const userCfg = JSON.parse(localStorage.getItem("diamini_user_creds") || "{}");
+    if (execCfg.username) document.getElementById("dmExecUsernameInput").value = execCfg.username;
+    if (userCfg.username) document.getElementById("dmUserUsernameInput").value = userCfg.username;
+
+    modal.style.display = "flex";
+  }
+
+  function setStatus(msg, isErr){
+    const el = document.getElementById("dmAcctStatus");
+    if (!el) return;
+    el.style.color = isErr ? "#fca5a5" : "#a7f3d0";
+    el.textContent = msg;
+  }
+
+  function mountLauncher(){
+    if (document.getElementById("dmManageAccountBtn")) return;
+    const btn = document.createElement("button");
+    btn.id = "dmManageAccountBtn";
+    btn.type = "button";
+    btn.textContent = "Manage Account";
+    btn.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:99990;padding:9px 13px;border-radius:999px;border:1px solid rgba(110,168,254,0.45);background:#121a2f;color:#e8eefc;font-weight:600;cursor:pointer;";
+    btn.onclick = openAccountModal;
+    document.body.appendChild(btn);
+  }
+
+  function wireActions(){
+    const closeBtn = document.getElementById("dmCloseAcctBtn");
+    if (closeBtn) closeBtn.onclick = () => {
+      document.getElementById("diaminiAccountModal").style.display = "none";
+    };
+
+    const saveExecUser = document.getElementById("dmSaveExecUserBtn");
+    if (saveExecUser) saveExecUser.onclick = async () => {
+      if (currentRole() !== "Executive") return setStatus("Only Executive can change Executive username.", true);
+      const username = document.getElementById("dmExecUsernameInput").value.trim();
+      if (!username) return setStatus("Enter an Executive username.", true);
+      const prev = JSON.parse(localStorage.getItem("diamini_exec_creds") || "{}");
+      const next = { ...prev, username, updatedAt: Date.now() };
+      localStorage.setItem("diamini_exec_creds", JSON.stringify(next));
+      const u = (window.firebase && firebase.auth) ? firebase.auth().currentUser : null;
+      if (u && firebase.database) {
+        await firebase.database().ref("diamini_exec/credentials").update({ username, updatedBy: u.uid, updatedAt: Date.now() }).catch(() => {});
+      }
+      setStatus("Executive username updated to " + username);
+    };
+
+    const saveExecPass = document.getElementById("dmSaveExecPassBtn");
+    if (saveExecPass) saveExecPass.onclick = async () => {
+      if (currentRole() !== "Executive") return setStatus("Only Executive can change Executive password.", true);
+      const pass = document.getElementById("dmExecPasswordInput").value;
+      if (pass.length < 8) return setStatus("Executive password must be at least 8 characters.", true);
+      const passwordHash = await sha256(pass);
+      const prev = JSON.parse(localStorage.getItem("diamini_exec_creds") || "{}");
+      const next = { ...prev, passwordHash, updatedAt: Date.now() };
+      localStorage.setItem("diamini_exec_creds", JSON.stringify(next));
+      document.getElementById("dmExecPasswordInput").value = "";
+      const u = (window.firebase && firebase.auth) ? firebase.auth().currentUser : null;
+      if (u && firebase.database) {
+        await firebase.database().ref("diamini_exec/credentials").update({ passwordHash, updatedBy: u.uid, updatedAt: Date.now() }).catch(() => {});
+      }
+      setStatus("Executive password hash updated.");
+    };
+
+    const saveUser = document.getElementById("dmSaveUserBtn");
+    if (saveUser) saveUser.onclick = async () => {
+      const username = document.getElementById("dmUserUsernameInput").value.trim();
+      if (!username) return setStatus("Enter a username.", true);
+      const prev = JSON.parse(localStorage.getItem("diamini_user_creds") || "{}");
+      const next = { ...prev, username, updatedAt: Date.now() };
+      localStorage.setItem("diamini_user_creds", JSON.stringify(next));
+      const u = (window.firebase && firebase.auth) ? firebase.auth().currentUser : null;
+      if (u && firebase.database) {
+        await firebase.database().ref("diamini_users/" + u.uid).update({ username, updatedAt: Date.now() }).catch(() => {});
+      }
+      setStatus("User username updated to " + username);
+    };
+
+    const savePass = document.getElementById("dmSavePassBtn");
+    if (savePass) savePass.onclick = async () => {
+      const pass = document.getElementById("dmUserPasswordInput").value;
+      if (pass.length < 6) return setStatus("Password must be at least 6 characters.", true);
+      const passwordHash = await sha256(pass);
+      const prev = JSON.parse(localStorage.getItem("diamini_user_creds") || "{}");
+      const next = { ...prev, passwordHash, updatedAt: Date.now() };
+      localStorage.setItem("diamini_user_creds", JSON.stringify(next));
+      document.getElementById("dmUserPasswordInput").value = "";
+      const u = (window.firebase && firebase.auth) ? firebase.auth().currentUser : null;
+      if (u && firebase.database) {
+        await firebase.database().ref("diamini_users/" + u.uid).update({ passwordHash, updatedAt: Date.now() }).catch(() => {});
+      }
+      setStatus("User password hash updated.");
+    };
+  }
+
+  function init(){
+    mountLauncher();
+    wireActions();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+
+
+<script>
+(function(){
+  function ensureLauncher(){
+    if (document.getElementById("dmManageAccountBtn")) return;
+    const btn = document.createElement("button");
+    btn.id = "dmManageAccountBtn";
+    btn.type = "button";
+    btn.textContent = "Manage Account";
+    btn.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:2147483647;padding:10px 14px;border-radius:999px;border:1px solid rgba(110,168,254,0.6);background:#121a2f;color:#e8eefc;font-weight:700;cursor:pointer;";
+    btn.onclick = () => {
+      const m = document.getElementById("diaminiAccountModal");
+      if (m) m.style.display = "flex";
+    };
+    document.body.appendChild(btn);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ensureLauncher);
+  else ensureLauncher();
+  setInterval(ensureLauncher, 800);
+})();
+</script>
+
+</body></html>
+
+
+
+
+
+
+
+
+
